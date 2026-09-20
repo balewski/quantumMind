@@ -1,6 +1,6 @@
 #!/bin/bash
 
-IMG=ubu24-quera-tsim:p1f
+IMG=ubu24-quera-tsim:p2a
 
 echo launch image $IMG
 echo you are launching Podman image ...  remeber to exit
