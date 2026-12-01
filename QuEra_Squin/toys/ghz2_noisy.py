@@ -9,17 +9,21 @@ import argparse
 from typing import Any
 
 from bloqade import squin
+from bloqade.cirq_utils import emit_circuit
 from bloqade.types import MeasurementResult
 from kirin.dialects import ilist
 from Util_Squin import (
     get_lost_measurement_result,
     print_counts,
-    print_kernel_circuit,
     print_loss_summary,
     run_kernel_shots,
     split_erasure_counts,
     validate_probability,
 )
+from view_cirq_circ import ViewNoisyCirqCirc
+
+# The splitter adds ">>" and a one-character longer continuation label.
+PRINT_LINE_LEN = 128
 
 
 def generate_ghz_noise_program(default_num_qubits: int = 2):
@@ -81,7 +85,12 @@ def main() -> None:
         args.noise_erasure,
         args.noise_readout,
     )
-    print_kernel_circuit(ghz_noise_prog, kernel_args, args.verb)
+    if args.verb > 1:
+        ghz_noise_prog.print()
+    elif args.verb == 1:
+        viewer = ViewNoisyCirqCirc(str(emit_circuit(ghz_noise_prog, args=kernel_args, ignore_returns=True)))
+        print(viewer.gate_aliases() + '\n')
+        print(viewer.emit_circ(PRINT_LINE_LEN - 3, 2))
 
     # run_kernel_shots uses PyQrack DynamicMemorySimulator: state-vector shots,
     # not a density-matrix simulator. Each task.run() produces one noisy shot.

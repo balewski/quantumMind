@@ -1,6 +1,6 @@
 #!/bin/bash
 
-IMG=my-squin:p1
+IMG=ubu24-x86-quera-squin:p1d
 
 echo launch image $IMG
 echo you are launching Podman image ...  remeber to exit

@@ -8,6 +8,7 @@ echo load my NERSC-AWS creds
 #env |grep NERSC_AWS  # activate to see the creds
 
 IMG=balewski/ubu24-qiskit:p7n
+IMG=balewski/ubu24-qiskit:p7q 
 
 echo launch image $IMG
 echo you are launching Podman image ...  remeber to exit

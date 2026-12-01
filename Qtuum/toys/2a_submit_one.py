@@ -32,7 +32,7 @@ if __name__ == "__main__":
     # qnx.login_with_credentials() # call once to authenticate
     
     myTag = '_' + secrets.token_hex(3)
-    shots = 10
+    shots = 100
 
     devName = "H2-1E" # Use for error-modelled emulation of H2.
     #devName="Helios-1E" #full error modelling  , not working w/ TKet
